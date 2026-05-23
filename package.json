@@ -1,0 +1,15 @@
+{
+  "name": "bazaarmcp-root",
+  "version": "1.0.0",
+  "description": "Hardened Agentic Runtime Environment root workspace",
+  "main": "runtime.js",
+  "type": "module",
+  "scripts": {
+    "test": "node runtime.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.11.0",
+    "@antigravity/sdk": "file:./local-sdk-folder",
+    "dotenv": "^16.4.5"
+  }
+}

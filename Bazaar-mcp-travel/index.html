@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BazaarMCP Enterprise Multi-Agent System Core</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen p-6 font-sans antialiased selection:bg-cyan-500/30">
+
+    <!-- MASTER MONITOR TOP CONTAINER BAR -->
+    <header class="max-w-7xl mx-auto mb-6 bg-slate-900/40 backdrop-blur-md border border-slate-800 rounded-2xl p-4 flex flex-col xl:flex-row items-center justify-between gap-4 shadow-xl">
+        <div class="flex items-center space-x-3">
+            <div class="bg-gradient-to-tr from-cyan-500 to-indigo-600 p-2.5 rounded-xl shadow-lg shadow-cyan-500/20">
+                <i class="fa-solid fa-microchip text-xl text-white"></i>
+            </div>
+            <div>
+                <h1 class="text-lg font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400">
+                    BAZAARMCP // MULTI-AGENT COMPLIANCE ORCHESTRATOR
+                </h1>
+                <p class="text-[10px] text-slate-500 font-mono tracking-wider uppercase mt-0.5">Real-time WebMCP Transaction Router & Sandbox Observer</p>
+            </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 font-mono text-[10px]">
+            <div class="bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800 flex items-center space-x-2">
+                <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                <span class="text-slate-400">ORCHESTRATOR:</span>
+                <span class="text-emerald-400 font-bold">GEMINI_2.5_FLASH</span>
+            </div>
+            <div class="bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800 flex items-center space-x-2">
+                <span class="text-slate-400">SANDBOX_ROUTING:</span>
+                <span class="text-cyan-400 font-bold">ANTIGRAVITY_v2.0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN MONITOR GRID -->
+    <main class="max-w-7xl mx-auto grid grid-cols-1 xl:grid-cols-3 gap-6">
+        
+        <!-- PANEL AREA 1 & 2: TELEMETRY AND METRIC PLANES -->
+        <div class="xl:col-span-2 space-y-6">
+            
+            <!-- INTERACTIVE AGENT GRAPH NODE MAP -->
+            <section class="bg-slate-900/30 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-6">
+                    <div>
+                        <h2 class="text-xs font-bold tracking-wider text-slate-300 uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-diagram-project text-cyan-400"></i> Active Multi-Agent Execution Topography
+                        </h2>
+                        <p class="text-[10px] text-slate-500 mt-0.5">Visual network of parallel sub-agents processing multi-turn task dependencies</p>
+                    </div>
+                    <span id="system-status-tag" class="text-[9px] font-mono font-bold bg-slate-950 px-2.5 py-1 border border-slate-800 rounded text-slate-400">STATE: IDLE</span>
+                </div>
+
+                <!-- METRIC CARDS ROW -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/60 flex items-center justify-between">
+                        <div class="flex-1 min-w-0">
+                            <label for="budget-input" class="text-[10px] text-slate-500 font-mono block uppercase">Master Budget Cap</label>
+                            <div class="flex items-baseline gap-0.5">
+                                <span class="text-lg font-black font-mono text-white">$</span>
+                                <input id="budget-input" type="number" value="600" min="100" max="100000" step="50"
+                                       class="text-lg font-black font-mono text-white bg-transparent border-0 outline-none w-full focus:ring-1 focus:ring-cyan-500 rounded px-0.5" />
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-shield text-slate-700 text-lg"></i>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/60 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-slate-500 font-mono block uppercase">Computed Cost</span>
+                            <span id="computed-cost" class="text-lg font-black font-mono text-slate-500">$0.00</span>
+                        </div>
+                        <i class="fa-solid fa-calculator text-slate-700 text-lg"></i>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/60 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-slate-500 font-mono block uppercase">Compliance Delta</span>
+                            <span id="risk-metric" class="text-lg font-black font-mono text-emerald-400">100.00%</span>
+                        </div>
+                        <i class="fa-solid fa-circle-check text-emerald-500/40 text-lg"></i>
+                    </div>
+                </div>
+
+                <!-- LIVE VISUAL DIAGRAM NODE CONNECTIONS -->
+                <div class="bg-slate-950 rounded-xl p-6 border border-slate-800/80 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center justify-center relative min-h-[160px]">
+                    
+                    <!-- NODE 1: PLANNER -->
+                    <div id="node-planner" class="p-3 bg-slate-900 border border-slate-800 rounded-xl text-center space-y-1 z-10 transition-all duration-300">
+                        <i class="fa-solid fa-brain text-slate-500 text-sm block" id="icon-planner"></i>
+                        <span class="text-[10px] font-mono font-bold block text-slate-300">1. Orchestrator Node</span>
+                        <span class="text-[9px] font-mono text-slate-500 block uppercase" id="status-planner">Awaiting Task</span>
+                    </div>
+
+                    <!-- NODE 2: COMPLIANCE CHECKER -->
+                    <div id="node-compliance" class="p-3 bg-slate-900 border border-slate-800 rounded-xl text-center space-y-1 z-10 transition-all duration-300">
+                        <i class="fa-solid fa-scale-balanced text-slate-500 text-sm block" id="icon-compliance"></i>
+                        <span class="text-[10px] font-mono font-bold block text-slate-300">2. Compliance Guard</span>
+                        <span class="text-[9px] font-mono text-slate-500 block uppercase" id="status-compliance">Standby</span>
+                    </div>
+
+                    <!-- NODE 3: EXECUTOR -->
+                    <div id="node-executor" class="p-3 bg-slate-900 border border-slate-800 rounded-xl text-center space-y-1 z-10 transition-all duration-300">
+                        <i class="fa-solid fa-bolt text-slate-500 text-sm block" id="icon-executor"></i>
+                        <span class="text-[10px] font-mono font-bold block text-slate-300">3. WebMCP Driver</span>
+                        <span class="text-[9px] font-mono text-slate-500 block uppercase" id="status-executor">Inactive</span>
+                    </div>
+
+                    <!-- CONNECTOR LINES SIMULATED BY CONTAINER BG EFFECTS -->
+                    <div class="absolute left-1/6 right-1/6 top-1/2 h-[1px] bg-slate-800 hidden sm:block z-0"></div>
+                </div>
+            </section>
+
+            <!-- LIVE WEB REQUISITION LOGS -->
+            <section class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                <h3 class="text-xs font-bold tracking-wider text-purple-400 uppercase mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-file-invoice-dollar"></i> Active Target Supplier Requisition Ledger
+                </h3>
+                <div id="booking-cart" class="text-xs text-slate-500 italic py-8 text-center border-2 border-dashed border-slate-800 rounded-xl bg-slate-950/30 flex flex-col items-center justify-center gap-2 font-mono">
+                    <i class="fa-solid fa-network-wired text-slate-700 text-lg animate-pulse"></i>
+                    Awaiting secure mutative runtime JSON-RPC token packets...
+                </div>
+            </section>
+        </div>
+
+        <!-- COLUMN 3: RUNTIME OPERATIONS CONSOLE -->
+        <div class="space-y-6">
+            <div class="bg-slate-950 p-6 rounded-2xl border border-cyan-500/10 shadow-[0_0_40px_rgba(34,211,238,0.02)] flex flex-col justify-between h-full space-y-6">
+                <div>
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse"></span>
+                            <h2 class="text-xs font-mono font-black tracking-widest text-cyan-400 uppercase">Execution Center</h2>
+                        </div>
+                        <span class="text-[9px] bg-slate-900 px-2 py-0.5 rounded border border-slate-800 font-mono text-slate-500 uppercase font-bold">Secured</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-[10px] font-mono tracking-wider font-bold text-slate-400 block mb-1">
+                                <i class="fa-solid fa-scroll"></i> ENTERPRISE DIRECTIVE INPUT:
+                            </label>
+                            <textarea id="agent-command" rows="4" 
+                                   class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-xs text-slate-100 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all font-mono shadow-inner resize-none leading-relaxed">Book a premium suite at the Ritz and secure 1 VIP concert ticket. Keep the total under $600. Critical Constraint: If the combined cost exceeds $600, automatically trigger an optimization loop, discard the Ritz choice, and fallback to the Courtyard Room selection to maintain corporate budget compliance.</textarea>
+                        </div>
+
+                        <button onclick="triggerAutonomousPipeline()" class="w-full bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:opacity-90 text-white font-black py-4 rounded-xl text-xs tracking-widest uppercase transition-all shadow-lg active:scale-[0.99] flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-play"></i> EXECUTE PROTOCOL WORKFLOW
+                        </button>
+                    </div>
+
+                    <div class="mt-5">
+                        <label class="text-[10px] font-mono tracking-wider font-bold text-slate-400 block mb-1">
+                            <i class="fa-solid fa-terminal"></i> STRUCTURED WebMCP STREAM:
+                        </label>
+                        <div id="telemetry-logs" class="bg-slate-900 rounded-xl p-4 text-[10px] font-mono h-64 overflow-y-auto space-y-3 border border-slate-800 text-slate-400 shadow-inner leading-relaxed">
+                            <span class="text-slate-600 italic block text-center py-12">Awaiting workspace runner activation sequence...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t border-slate-900 pt-4 space-y-1.5 font-mono text-[9px] text-slate-600">
+                    <div class="flex justify-between">
+                        <span>CREDENTIAL_MASKING_SUITE</span>
+                        <span class="text-cyan-500 font-bold">HARDENED_ACTIVE</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>DATA_DECOUPLING_POLICY</span>
+                        <span class="text-slate-400 font-bold">ENFORCED</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Multi-Agent Pipeline UI Controller (real backend, SSE-driven) -->
+    <script>
+        const SESSION_ID = 'sess_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36).slice(-4);
+        let eventSource = null;
+        let isRunning = false;
+        let pendingExecute = null;
+
+        const $ = id => document.getElementById(id);
+        const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+        const NODE_STYLES = {
+            planner: {
+                idle:    { node: 'p-3 bg-slate-900 border border-slate-800 rounded-xl text-center space-y-1 z-10 transition-all duration-300', icon: 'fa-solid fa-brain text-slate-500 text-sm block' },
+                running: { node: 'p-3 bg-slate-900 border-2 border-cyan-500 rounded-xl text-center space-y-1 z-10 scale-105 transition-all duration-300 shadow-[0_0_15px_rgba(34,211,238,0.25)]', icon: 'fa-solid fa-brain text-cyan-400 text-sm block animate-pulse' },
+                done:    { node: 'p-3 bg-slate-900 border border-slate-800 rounded-xl text-center space-y-1 z-10 opacity-60 transition-all duration-300', icon: 'fa-solid fa-brain text-slate-500 text-sm block' }
+            },
+            compliance: {
+                idle:    { node: 'p-3 bg-slate-900 border border-slate-800 rounded-xl text-center space-y-1 z-10 transition-all duration-300', icon: 'fa-solid fa-scale-balanced text-slate-500 text-sm block' },
+                running: { node: 'p-3 bg-slate-900 border-2 border-yellow-500 rounded-xl text-center space-y-1 z-10 scale-105 transition-all duration-300 shadow-[0_0_15px_rgba(234,179,8,0.25)]', icon: 'fa-solid fa-scale-balanced text-yellow-400 text-sm block animate-bounce' },
+                done:    { node: 'p-3 bg-slate-900 border border-slate-800 rounded-xl text-center space-y-1 z-10 opacity-60 transition-all duration-300', icon: 'fa-solid fa-scale-balanced text-slate-500 text-sm block' }
+            },
+            executor: {
+                idle:    { node: 'p-3 bg-slate-900 border border-slate-800 rounded-xl text-center space-y-1 z-10 transition-all duration-300', icon: 'fa-solid fa-bolt text-slate-500 text-sm block' },
+                running: { node: 'p-3 bg-slate-900 border-2 border-purple-500 rounded-xl text-center space-y-1 z-10 scale-105 transition-all duration-300 shadow-[0_0_15px_rgba(168,85,247,0.25)]', icon: 'fa-solid fa-bolt text-purple-400 text-sm block animate-pulse' },
+                done:    { node: 'p-3 bg-slate-900 border-2 border-emerald-500 rounded-xl text-center space-y-1 z-10 transition-all duration-300 shadow-[0_0_15px_rgba(16,185,129,0.2)]', icon: 'fa-solid fa-circle-check text-emerald-400 text-sm block' }
+            }
+        };
+
+        function setAgentState(agent, status, detail) {
+            const styles = NODE_STYLES[agent]?.[status];
+            if (!styles) return;
+            const nodeEl = $('node-' + agent);
+            const iconEl = $('icon-' + agent);
+            const statusEl = $('status-' + agent);
+            if (nodeEl) nodeEl.className = styles.node;
+            if (iconEl) iconEl.className = styles.icon;
+            if (statusEl) statusEl.textContent = detail || cap(status);
+        }
+
+        const SEVERITY_CLASS = {
+            info:    'text-slate-400 border-l border-slate-800 pl-2',
+            warn:    'text-yellow-400 font-semibold border-l-2 border-yellow-500/40 pl-2',
+            success: 'text-emerald-400 font-semibold border-l-2 border-emerald-500/40 pl-2',
+            error:   'text-rose-400 font-bold bg-rose-950/20 p-1.5 rounded border border-rose-900/30'
+        };
+
+        // XSS-safe log line: textContent prevents script injection from user/LLM text
+        function logLine(severity, text) {
+            const log = $('telemetry-logs');
+            if (!log) return;
+            const div = document.createElement('div');
+            div.className = (SEVERITY_CLASS[severity] || SEVERITY_CLASS.info) + ' font-mono leading-relaxed text-[10px]';
+            div.textContent = text;
+            log.appendChild(div);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function logCatalogBox(items) {
+            const log = $('telemetry-logs');
+            if (!log) return;
+            const wrap = document.createElement('div');
+            wrap.className = 'text-slate-300 bg-slate-950 p-3 rounded-xl border border-slate-800/80 my-1 font-mono text-[10px] leading-relaxed border-l-2 border-l-cyan-500/40';
+            const header = document.createElement('div');
+            header.className = 'text-cyan-400 font-bold mb-1';
+            header.textContent = '[CATALOG RESPONSE]';
+            wrap.appendChild(header);
+            for (const item of items) {
+                const row = document.createElement('div');
+                row.textContent = '  • ' + item.sku + ': $' + Number(item.price).toFixed(2) + '  ' + item.desc;
+                wrap.appendChild(row);
+            }
+            log.appendChild(wrap);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function logManifestBox(packet) {
+            const log = $('telemetry-logs');
+            if (!log) return;
+            const wrap = document.createElement('div');
+            wrap.className = 'text-slate-300 bg-slate-950 p-3 rounded-xl border border-purple-500/30 my-1 font-mono text-[10px] leading-relaxed border-l-2 border-l-purple-500/60';
+            const header = document.createElement('div');
+            header.className = 'text-purple-400 font-bold mb-1';
+            header.textContent = '[MANIFEST DISCOVERED] /.well-known/webmcp.json';
+            wrap.appendChild(header);
+
+            const meta = document.createElement('div');
+            meta.className = 'text-slate-400';
+            const pub = packet.publisher?.name || 'unknown';
+            const ver = packet.version || '?';
+            const src = packet.source || '?';
+            meta.textContent = `  publisher: ${pub}  ·  version: ${ver}  ·  source: ${src}`;
+            wrap.appendChild(meta);
+
+            const toolHeader = document.createElement('div');
+            toolHeader.className = 'text-purple-300 mt-1';
+            toolHeader.textContent = `  ${(packet.toolNames || []).length} tool contract(s) bound to function-call surface:`;
+            wrap.appendChild(toolHeader);
+            for (const tn of (packet.toolNames || [])) {
+                const row = document.createElement('div');
+                row.className = 'text-slate-300 pl-2';
+                row.textContent = '    -> ' + tn + '()';
+                wrap.appendChild(row);
+            }
+
+            log.appendChild(wrap);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function setSystemStatus(state) {
+            const tag = $('system-status-tag');
+            if (!tag) return;
+            const base = 'text-[9px] font-mono font-bold bg-slate-950 px-2.5 py-1 rounded ';
+            if (state === 'PASSED') { tag.textContent = 'STATE: ARCHITECTURE_PASSED'; tag.className = base + 'border border-emerald-800 text-emerald-400'; }
+            else if (state === 'ERROR') { tag.textContent = 'STATE: ERROR'; tag.className = base + 'border border-rose-800 text-rose-400'; }
+            else if (state === 'RUNNING') { tag.textContent = 'STATE: RUNNING'; tag.className = base + 'border border-cyan-800 text-cyan-400'; }
+            else { tag.textContent = 'STATE: ' + state; tag.className = base + 'border border-slate-800 text-slate-400'; }
+        }
+
+        function updateMetric(name, value, status) {
+            if (name === 'computed_cost') {
+                const c = $('computed-cost');
+                c.textContent = value;
+                c.className = 'text-lg font-black font-mono ' + (status === 'fail' ? 'text-rose-500' : 'text-cyan-400');
+            } else if (name === 'risk') {
+                const r = $('risk-metric');
+                r.textContent = value;
+                r.className = 'text-lg font-black font-mono ' + (status === 'fail' ? 'text-rose-500' : 'text-emerald-400');
+            }
+        }
+
+        function renderCart(result) {
+            if (!result) return;
+            const cart = $('booking-cart');
+            cart.className = 'w-full font-mono text-xs text-left';
+            cart.innerHTML = '';
+
+            const wrap = document.createElement('div');
+            wrap.className = 'space-y-2';
+
+            const makeRow = (iconClass, name, sku, price) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between bg-slate-950 border border-slate-800 p-3 rounded-xl shadow-md';
+                const left = document.createElement('div');
+                left.className = 'flex items-center space-x-2 min-w-0';
+                const icon = document.createElement('i');
+                icon.className = iconClass + ' text-cyan-400 flex-shrink-0';
+                left.appendChild(icon);
+                const label = document.createElement('span');
+                label.className = 'text-slate-200 font-bold truncate';
+                label.textContent = name + ' [' + sku + ']';
+                left.appendChild(label);
+                const priceEl = document.createElement('span');
+                priceEl.className = 'font-black text-cyan-400 font-mono ml-2 flex-shrink-0';
+                priceEl.textContent = '$' + Number(price).toFixed(2);
+                row.append(left, priceEl);
+                return row;
+            };
+
+            wrap.appendChild(makeRow('fa-solid fa-hotel', result.hotelName, result.hotel, result.hotelPrice));
+            wrap.appendChild(makeRow('fa-solid fa-ticket', result.ticketName, result.ticket, result.ticketPrice));
+
+            // Stripe Payment Intent row (only if real Stripe was used)
+            if (result.stripe && result.stripe.id) {
+                const stripeRow = document.createElement('div');
+                stripeRow.className = 'flex items-center justify-between bg-indigo-950/30 border border-indigo-700/40 p-3 rounded-xl shadow-md mt-2';
+                const sLeft = document.createElement('div');
+                sLeft.className = 'flex items-center space-x-2 min-w-0 flex-1';
+                const sIcon = document.createElement('i');
+                sIcon.className = 'fa-brands fa-stripe-s text-indigo-400 flex-shrink-0';
+                sLeft.appendChild(sIcon);
+                const sLabel = document.createElement('div');
+                sLabel.className = 'min-w-0 flex-1';
+                const sTitle = document.createElement('div');
+                sTitle.className = 'text-indigo-300 font-bold text-[11px]';
+                sTitle.textContent = 'Stripe Payment Intent (Test Mode)';
+                sLabel.appendChild(sTitle);
+                const sLink = document.createElement('a');
+                sLink.href = result.stripe.dashboard_url;
+                sLink.target = '_blank';
+                sLink.rel = 'noopener noreferrer';
+                sLink.className = 'text-[10px] text-indigo-200 font-mono truncate hover:text-indigo-100 underline decoration-dotted block';
+                sLink.textContent = result.stripe.id;
+                sLabel.appendChild(sLink);
+                sLeft.appendChild(sLabel);
+                const sStatus = document.createElement('span');
+                sStatus.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-900/50 text-indigo-300 border border-indigo-700/40 flex-shrink-0 ml-2';
+                sStatus.textContent = result.stripe.status || 'unknown';
+                stripeRow.append(sLeft, sStatus);
+                wrap.appendChild(stripeRow);
+            }
+
+            const footer = document.createElement('div');
+            footer.className = 'pt-3 border-t border-slate-800 mt-2 flex justify-between items-center px-1 gap-2';
+            const tokenLabel = document.createElement('span');
+            tokenLabel.className = 'text-[10px] text-emerald-400 font-bold truncate flex items-center gap-1';
+            const lock = document.createElement('i');
+            lock.className = 'fa-solid fa-lock';
+            tokenLabel.appendChild(lock);
+            const tokText = document.createElement('span');
+            tokText.textContent = ' SESSION: ' + (result.token ? result.token.slice(0, 28) + '...' : 'NONE');
+            tokenLabel.appendChild(tokText);
+
+            const totalGroup = document.createElement('div');
+            totalGroup.className = 'text-right flex-shrink-0';
+            const totalLabel = document.createElement('span');
+            totalLabel.className = 'text-[9px] text-slate-500 block font-bold uppercase';
+            totalLabel.textContent = 'LEDGER BALANCE';
+            totalGroup.appendChild(totalLabel);
+            const totalAmt = document.createElement('span');
+            totalAmt.className = 'font-black text-emerald-400 text-base font-mono';
+            totalAmt.textContent = '$' + Number(result.total).toFixed(2);
+            totalGroup.appendChild(totalAmt);
+
+            footer.append(tokenLabel, totalGroup);
+            wrap.append(footer);
+
+            const meta = document.createElement('div');
+            meta.className = 'text-[9px] text-slate-500 font-mono px-1 mt-1 truncate';
+            meta.textContent = 'mode=' + (result.mode || '?') + ' · ' + (result.bookingId || '');
+            wrap.appendChild(meta);
+
+            cart.appendChild(wrap);
+        }
+
+        function resetUI() {
+            const log = $('telemetry-logs');
+            log.textContent = '';
+            const opener = document.createElement('div');
+            opener.className = 'text-cyan-400 font-bold flex items-center gap-1.5 text-[10px]';
+            opener.textContent = '⏳ Establishing telemetry channel...';
+            log.appendChild(opener);
+
+            const cart = $('booking-cart');
+            cart.className = 'text-xs text-slate-500 italic py-8 text-center border-2 border-dashed border-slate-800 rounded-xl bg-slate-950/30 flex flex-col items-center justify-center gap-2 font-mono';
+            cart.innerHTML = '<i class="fa-solid fa-network-wired text-slate-700 text-lg animate-pulse"></i><span>Awaiting secure runtime token packets...</span>';
+
+            updateMetric('computed_cost', '$0.00', 'ok');
+            updateMetric('risk', '100.00%', 'ok');
+            $('computed-cost').className = 'text-lg font-black font-mono text-slate-500';
+
+            setSystemStatus('RUNNING');
+            setAgentState('planner', 'idle', 'Awaiting Task');
+            setAgentState('compliance', 'idle', 'Standby');
+            setAgentState('executor', 'idle', 'Inactive');
+        }
+
+        async function postExecute(query, budget) {
+            try {
+                const r = await fetch('/api/execute', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ session: SESSION_ID, query, budget })
+                });
+                const data = await r.json();
+                if (!r.ok || data.error) {
+                    logLine('error', '⚠️ Execute failed: ' + (data.error || r.statusText));
+                    setSystemStatus('ERROR');
+                    isRunning = false;
+                }
+            } catch (e) {
+                logLine('error', '⚠️ Could not reach backend: ' + e.message);
+                setSystemStatus('ERROR');
+                isRunning = false;
+            }
+        }
+
+        function handleEvent(packet) {
+            switch (packet.type) {
+                case 'connected':
+                    if (pendingExecute) {
+                        const { query, budget } = pendingExecute;
+                        pendingExecute = null;
+                        postExecute(query, budget);
+                    }
+                    break;
+                case 'log':         logLine(packet.severity || 'info', packet.text || ''); break;
+                case 'raw_log':     logLine('info', packet.message || ''); break;
+                case 'agent_state': setAgentState(packet.agent, packet.status, packet.detail); break;
+                case 'metric':      updateMetric(packet.name, packet.value, packet.status); break;
+                case 'catalog':     logCatalogBox(packet.items || []); break;
+                case 'manifest_discovered': logManifestBox(packet); break;
+                case 'booking_complete': renderCart(packet); break;
+                case 'complete':
+                    setSystemStatus(packet.code === 0 ? 'PASSED' : 'ERROR');
+                    logLine(packet.code === 0 ? 'success' : 'error',
+                        packet.code === 0 ? '✅ Pipeline complete. Booking sealed.' : '❌ Pipeline exited code=' + packet.code);
+                    isRunning = false;
+                    try { eventSource && eventSource.close(); } catch {}
+                    break;
+                case 'error': logLine('error', '❌ ' + (packet.message || 'Unknown error')); setSystemStatus('ERROR'); break;
+            }
+        }
+
+        async function triggerAutonomousPipeline() {
+            if (isRunning) return;
+            const query = ($('agent-command')?.value || '').trim();
+            const budget = parseFloat($('budget-input')?.value || '600');
+            if (!query) { resetUI(); logLine('error', 'Enter a directive before executing.'); return; }
+            if (!(budget > 0)) { resetUI(); logLine('error', 'Enter a valid budget.'); return; }
+
+            isRunning = true;
+            pendingExecute = { query, budget };
+            resetUI();
+
+            if (eventSource) try { eventSource.close(); } catch {}
+            eventSource = new EventSource('/api/telemetry?session=' + encodeURIComponent(SESSION_ID));
+            eventSource.onmessage = (event) => {
+                try { handleEvent(JSON.parse(event.data)); } catch {}
+            };
+            eventSource.onerror = () => {
+                logLine('error', '⚠️ Telemetry channel error. Is the server running on this origin?');
+                setSystemStatus('ERROR');
+                isRunning = false;
+                try { eventSource.close(); } catch {}
+            };
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const ta = $('agent-command');
+            if (ta) ta.addEventListener('keydown', e => {
+                if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') triggerAutonomousPipeline();
+            });
+            // Initial server health ping so the user sees connectivity at load
+            fetch('/api/health').then(r => r.json()).then(h => {
+                if (h && h.geminiKeyConfigured === false) {
+                    logLine('warn', '⚠️ Server reports no Gemini key configured — runs will use deterministic fallback.');
+                }
+            }).catch(() => {});
+        });
+    </script>
+</body>
+</html>

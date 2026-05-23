@@ -1,0 +1,17 @@
+{
+  "name": "bazaar-mcp-travel",
+  "version": "1.0.0",
+  "description": "Hardened Agentic Runtime Environment travel portal demo",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.11.0",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.2",
+    "stripe": "^22.1.1"
+  }
+}

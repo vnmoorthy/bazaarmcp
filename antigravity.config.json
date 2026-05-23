@@ -1,0 +1,14 @@
+{
+  "sandbox": {
+    "runtime": "node-hardened-v2",
+    "isolationLevel": "strict",
+    "permissions": {
+      "network": ["localhost:8000", "api.google.com"],
+      "filesystem": "read-only"
+    },
+    "credentialMasking": {
+      "enabled": true,
+      "envTargets": ["GEMINI_API_KEY", "CORPORATE_CC_TOKEN"]
+    }
+  }
+}
