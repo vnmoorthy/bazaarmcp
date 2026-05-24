@@ -29,3 +29,6 @@ Thumbs.db
 # Logs and local data
 *.log
 bookings.jsonl
+
+# Pitch script (keep local, do not publish — for personal demo prep only)
+PITCH.md

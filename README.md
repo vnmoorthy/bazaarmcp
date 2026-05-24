@@ -1,5 +1,8 @@
 # BazaarMCP
 
+> **🌐 Live supplier portal:** [vnmoorthy.github.io/bazaarmcp-supplier-portal](https://vnmoorthy.github.io/bazaarmcp-supplier-portal/)
+> **🖥️ Local agent dashboard:** `http://localhost:8000` (run `npm start` in `Bazaar-mcp-travel/`)
+
 **Constraint-aware corporate procurement agent.** A user types a travel/booking request with a hard budget ceiling. Gemini 2.5 Flash uses function calling to query a supplier catalog, audits the total against the budget, and either stages the premium booking or auto-downgrades to a cheaper SKU. The decision logic lives in the model, not in hardcoded `if/else` branches.
 
 ## What's real
